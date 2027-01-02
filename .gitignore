@@ -1,0 +1,21 @@
+# Python / pytest 临时缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# MATLAB 临时备份与生成文件
+*.asv
+*.m~
+*.mex*
+
+# 严禁将专有社区求解运行库或原生二进制提交至 Apache-2.0 源代码仓库（见 RUNTIME_LICENSE.md）
+*.so
+*.so.*
+*.dll
+*.dylib
+*.whl
+
+# 下载临时文件与系统/编辑器杂项
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<esml xmlns="https://www.ai4energy.cn/esml/v3" name="LuraModel" version="3.0">
+  <model name="LuraModelModel">
+    <parameter name="p" type="Pressure" unit="MPa" value="1.0"/>
+    <parameter name="h" type="SpecificEnthalpy" unit="kJ/kg" value="2900.0"/>
+    <variable name="T" type="Temperature" unit="degC" initial="200.0"/>
+    <equation name="e1">h = props.tp_water_enthalpy(T, p)</equation>
+  </model>
+  <system name="S">
+    <instance name="m" modelRef="LuraModelModel"/>
+  </system>
+  <task name="lura_steady" kind="steady" system="S">
+    <observable path="m.T" unit="degC"/>
+  </task>
+  <?esml-t-canonical
+esml LuraModel version "3.0"
+
+model LuraModelModel {
+  param p : Pressure [MPa] = 1.0
+  param h : SpecificEnthalpy [kJ/kg] = 2900.0
+  var T : Temperature [degC] init 200.0
+  eq e1: h = props.tp_water_enthalpy(T, p)
+}
+
+system S {
+  inst m : LuraModelModel
+}
+
+task lura_steady : steady (system=S) {
+  obs m.T [degC]
+}
+?>
+</esml>
